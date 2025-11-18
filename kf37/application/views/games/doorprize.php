@@ -1,0 +1,235 @@
+
+<?php $this->load->view('base/head_doorpize'); ?>
+
+<body>
+
+	<div class="container-fluid">
+		<div class="main-wrapper container">
+			<div class="row" style="padding-top:19em;">
+				<div class="col-md-12">
+				</div>
+			</div>
+			<div class="head text-center font-weight-bold text-black" style="line-height:1em !important;">
+			Doorprize<br>Kaizen Festival 38th 2023
+			</div>
+			<div id="app">
+				<div class="doors">
+					<div class="door">
+						<div class="boxes numb box1">
+							<h1 class="lblAngka0 mt-3">0</h1>
+						</div>
+					</div>
+					<div class="door">
+						<div class="boxes numb box2">
+							<h1 class="lblAngka1 mt-3">0</h1>
+						</div>
+					</div>
+					<div class="door">
+						<div class="boxes numb box3">
+							<h1 class="lblAngka2 mt-3">0</h1>
+						</div>
+					</div>
+					<div class="door">
+						<div class="boxes numb box4">
+							<h1 class="lblAngka3 mt-3">0</h1>
+						</div>
+					</div>
+					<div class="door">
+						<div class="boxes numb box5">
+							<h1 class="lblAngka4 mt-3">0</h1>
+						</div>
+					</div>
+					<div class="door">
+						<div class="boxes numb box6">
+							<h1 class="lblAngka5 mt-3">0</h1>
+						</div>
+					</div>																				
+				</div>
+				<hr>
+				<div class="info text-center text-black">
+					<h2 id="winner" style="font-size:36px !important;"><b>...</b></h2>
+					<h5 id="winner_plant">...</h5>
+				</div>
+				<div class="buttons">
+					<button id="spinner" class="btn btn-primary text-white">SPIN WINNER</button>
+					<button id="reseter" class="btn btn-outline-secondary text-dark">RELOAD</button>
+				</div>
+				<button type="button" id="btn_cnv" class="d-none">TEST CONVETTI</button>
+				<audio id="player" controls autoplay loop class="d-none">
+					Your browser does not support the audio element.
+				</audio>
+				<p class="info"></p>
+			</div>
+		</div>
+	</div>
+
+
+
+
+	<?php $this->load->view('base/base_js'); ?>
+	<script src="<?= base_url();?>assets/js/tsparticles.confetti.bundle.min.js"></script>
+
+	
+	<script>
+       const count = 5000,
+        defaults = {
+            origin: { y: 0.7 },
+        };
+
+		function convetti(){
+			function fire(particleRatio, opts) {
+				confetti(
+					Object.assign({}, defaults, opts, {
+					particleCount: Math.floor(count * particleRatio),
+					})
+				);
+			}
+
+			fire(0.50, {
+			spread: 500,
+			startVelocity: 55,
+			});
+
+			fire(0.2, {
+			spread: 60,
+			});
+
+			fire(0.80, {
+			spread: 500,
+			decay: 0.91,
+			scalar: 0.8,
+			});
+
+			fire(0.5, {
+			spread: 800,
+			startVelocity: 25,
+			decay: 0.92,
+			scalar: 1.2,
+			});
+
+			fire(0.1, {
+			spread: 1000,
+			startVelocity: 45,
+			});
+		};
+
+		document.querySelector("#btn_cnv").addEventListener("click", convetti);
+
+    </script>
+
+	<script type="text/javascript">
+
+		$(document).ready(function() {
+			shuffle();
+			document.getElementById('player').play();
+		});
+
+		document.querySelector("#spinner").addEventListener("click", spin);
+		document.querySelector("#reseter").addEventListener("click", reset);
+		document.addEventListener('keydown', function(event) {
+			if(event.keyCode == 32) { spin(); }
+			if(event.keyCode == 27) { reset(); }			
+		});
+
+		var awal = 0; 
+		var akhir= 9;     
+
+		// Saat btnAcak di-click
+		function shuffle() {
+			$(".lblAngka0").text(angkaAcak0());
+			$(".lblAngka1").text(angkaAcak1());
+			$(".lblAngka2").text(angkaAcak2());
+			$(".lblAngka3").text(angkaAcak3());
+			$(".lblAngka4").text(angkaAcak4());
+			$(".lblAngka5").text(angkaAcak5());
+			jalan = true;
+			setTimeout('ubahAngkaAcak()',50); 
+			return false;
+		};
+		
+		// Bangkitkan angka acak antara [awal, akhir]
+		function angkaAcak0() {
+			return Math.floor(Math.random() * (9 - 0 + 1) + awal);
+		}
+
+		function angkaAcak1() {
+			return Math.floor(Math.random() * (8 - 0 + 1) + awal);
+		}
+
+		function angkaAcak2() {
+			return Math.floor(Math.random() * (7 - 0 + 1) + awal);
+		}
+
+		function angkaAcak3() {
+			return Math.floor(Math.random() * (6 - 0 + 1) + awal);
+		}
+
+		function angkaAcak4() {
+			return Math.floor(Math.random() * (9 - 0 + 1) + awal);
+		}
+
+		function angkaAcak5() {
+			return Math.floor(Math.random() * (6 - 0 + 1) + awal);
+		}
+
+		// Ubah angka acah yang muncul
+		function ubahAngkaAcak() {
+			$(".lblAngka0").text(angkaAcak0());
+			$(".lblAngka1").text(angkaAcak1());
+			$(".lblAngka2").text(angkaAcak2());
+			$(".lblAngka3").text(angkaAcak3());
+			$(".lblAngka4").text(angkaAcak4());
+			$(".lblAngka5").text(angkaAcak5());
+			setTimeout('ubahAngkaAcak()', 25);
+		}			
+		
+								
+		function spin(){
+			var audio2 = new Audio('<?= base_url('assets/sound/Bumper Doorprize.mp3'); ?>');
+			shuffle();
+
+			$.ajax({ 
+				url:"<?=base_url('luckyprize/get_winner_doorprize')?>",
+				type:"get",
+				dataType:"json",
+				success: function(msg){
+					console.log(msg);
+					setTimeout(function(){$('.box1').html(msg[0])}, 500);
+					setTimeout(function(){$('.box2').html(msg[1])}, 800);
+					setTimeout(function(){$('.box3').html(msg[2])}, 1000);
+					setTimeout(function(){$('.box4').html(msg[3])}, 1100);
+					setTimeout(function(){$('.box5').html(msg[4])}, 1500);
+					setTimeout(function(){
+						audio2.load();
+						audio2.play();
+						$('.box6').html(msg[5])
+					}, 1800);
+					setTimeout(function(){
+						$('.door').addClass('anim-scale');
+						$('#winner').html("<b>" + msg[6] + "<b>");
+						$('#winner_plant').html(msg[8]);
+						if(msg[8]!=''){ 
+							convetti();
+							setTimeout(function(){
+								reset();
+							}, 7300);
+						}
+					}, 2000);
+
+				}
+			})
+
+		}    
+
+		function reset(){
+			location.reload();
+			// var audio = new Audio('<?= base_url('assets/sound/Drum Roll Sound Effect.mp3'); ?>');
+			// audio.load();
+			// audio.play();
+		}
+
+	</script>
+
+	
+	</body>
+</html>

@@ -1,0 +1,10 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Redirect all traffic to the new site
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://KF38.tmc-event.com/$1 [R=301,L]
+
+# Ensure HTTPS redirection
+RewriteCond %{HTTP_HOST} !^KF38\.tmc-event\.com$ [NC]
+RewriteRule ^(.*)$ https://KF38.tmc-event.com/$1 [R=301,L]
